@@ -12,7 +12,7 @@ Site moderno, responsivo e profissional, pensado para recrutadores e empresas. E
 
 ## Status
 
-✅ Publicado e funcionando. Falta só a etapa final de revisão e divulgação.
+✅ Concluído, publicado e funcionando.
 
 - [x] Etapa 0: conteúdo
 - [x] Etapa 1: planejamento
@@ -23,7 +23,7 @@ Site moderno, responsivo e profissional, pensado para recrutadores e empresas. E
 - [x] Etapa 6: carrossel de certificados e páginas de galeria
 - [x] Etapa 7: backend e formulário de contato (FastAPI, e-mail real)
 - [x] Etapa 8: revisão responsiva, acessibilidade e desempenho
-- [ ] Etapa 9: finalização e publicação
+- [x] Etapa 9: finalização e publicação
 
 ## O que o site tem
 
