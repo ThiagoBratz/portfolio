@@ -112,6 +112,132 @@
     }
   },
   {
+    "slug": "jarvis",
+    "nome": "Jarvis",
+    "categoria": "Assistente pessoal com IA",
+    "status": "Concluído",
+    "descricao": "Assistente pessoal com a mesma memória no iPhone, no PC e na Alexa.",
+    "imagem": "assets/img/projetos/jarvis.webp",
+    "alt": "Tela do Jarvis no PC, com o orbe azul no centro e os cards de clima, agenda, tarefas, notícias, e-mail e Spotify em volta",
+    "tecnologias": [
+      "Python",
+      "FastAPI",
+      "JavaScript",
+      "PostgreSQL",
+      "Gemini",
+      "Alexa"
+    ],
+    "privado": false,
+    "links": [
+      {
+        "rotulo": "Ver no GitHub",
+        "url": "https://github.com/ThiagoBratz/jarvis"
+      }
+    ],
+    "destaque": true,
+    "detalhes": {
+      "numeros": [
+        {
+          "valor": "3",
+          "rotulo": "aparelhos com a mesma memória: iPhone, PC e Alexa"
+        },
+        {
+          "valor": "R$ 0",
+          "rotulo": "de custo: só serviços com plano grátis"
+        },
+        {
+          "valor": "97",
+          "rotulo": "verificações automáticas do cérebro e da Alexa"
+        }
+      ],
+      "contexto": "Eu queria um assistente inspirado no JARVIS do Homem de Ferro, para usar de verdade no dia a dia: ver a agenda, as tarefas, os e-mails e o clima sem abrir vários aplicativos. Também é o meu primeiro projeto feito 100% com IA. O código foi escrito pelo Claude, da Anthropic, a partir das minhas decisões: eu defini o que construir e em que ordem, escolhi entre as opções, configurei os serviços e testei tudo nos meus aparelhos.",
+      "desafio": "Na primeira versão, a Alexa só respondia com o meu PC ligado. Quando ela foi para a nuvem, eu passei a ter dois assistentes que não se conheciam. A IA também errava: dizia que fazia frio com 30 °C e confirmava ações que não tinha feito. E tudo precisava caber em planos gratuitos, sem deixar nenhuma chave no repositório.",
+      "solucao": "Escolhi um cérebro único na nuvem, com o iPhone, o PC e a Alexa como entradas dele e a memória num banco PostgreSQL. Clima, agenda e hora são montados por código, a partir dos dados, e a IA fica com a conversa e os resumos. O que não tem volta, como apagar um evento, depende do meu \"sim\". O projeto parte do OpenJarvis, de código aberto, usado como dependência. Os prints desta página usam dados fictícios.",
+      "tituloFuncionalidades": "O que o Jarvis faz",
+      "funcionalidades": [
+        {
+          "nome": "Uma memória para todos os aparelhos",
+          "imagem": "assets/img/projetos/jarvis/iphone-memoria.webp",
+          "alt": "App do Jarvis no iPhone: à esquerda, a conversa em que ele lembra um fato contado para a Alexa; à direita, a tela de memória",
+          "descricao": "O que eu conto para a Alexa, o iPhone e o PC também sabem. No iPhone ele é um app web instalado na Tela de Início, onde eu vejo o que ele guardou, o que ele fez e quais aparelhos estão conectados, e posso apagar qualquer item da memória."
+        },
+        {
+          "nome": "Tela do PC com \"Hey Jarvis\"",
+          "imagem": "assets/img/projetos/jarvis/tela-pc.webp",
+          "alt": "Tela do Jarvis no PC, com o orbe azul no centro e os cards de clima, agenda, tarefas, notícias, e-mail e Spotify em volta",
+          "descricao": "Um orbe animado no centro e, em volta, clima, agenda, tarefas do Notion, notícias, e-mail e Spotify. Basta dizer \"Hey Jarvis\" para falar com ele: a escuta e a transcrição da voz rodam no próprio PC, e só o texto do pedido vai para a nuvem."
+        },
+        {
+          "nome": "Briefing do dia",
+          "imagem": "assets/img/projetos/jarvis/briefing.webp",
+          "alt": "Cena da agenda no briefing do Jarvis, com três compromissos do dia e a frase que ele está falando",
+          "descricao": "Com um \"bom dia\", ele apresenta o dia em voz alta e em tela cheia, uma cena por assunto: clima, agenda, tarefas, e-mails e notícias. Datas, horários e números vêm sempre dos dados, nunca da IA."
+        },
+        {
+          "nome": "Alexa com o PC desligado",
+          "descricao": "A skill roda na nuvem e responde no Echo Spot sem depender do meu computador. Cada pedido passa pela conferência da assinatura da Amazon."
+        },
+        {
+          "nome": "Especialistas por assunto",
+          "descricao": "Um coordenador entende o pedido e chama o especialista certo: agenda, e-mail, tarefas, pesquisa, dia a dia ou memória. Pedidos comuns são resolvidos por regras, sem gastar uma chamada de IA."
+        },
+        {
+          "nome": "Segurança",
+          "descricao": "Cada aparelho tem a própria chave, que eu posso revogar. E-mails e sites são lidos por uma chamada da IA sem ferramentas, então um texto malicioso não consegue dar ordens ao Jarvis."
+        }
+      ],
+      "tecnologias": [
+        {
+          "nome": "Python",
+          "icone": "python",
+          "uso": "Cérebro do Jarvis: coordenador, especialistas e integração com a Alexa."
+        },
+        {
+          "nome": "FastAPI",
+          "icone": "fastapi",
+          "uso": "Servidor do PC, que cuida da tela, da voz e dos comandos do Windows."
+        },
+        {
+          "nome": "JavaScript",
+          "icone": "javascript",
+          "uso": "Orbe animado, cenas do briefing e o app do iPhone."
+        },
+        {
+          "nome": "HTML e CSS",
+          "icone": "html5",
+          "uso": "Tela do PC e app web do iPhone, com ícone e tela cheia."
+        },
+        {
+          "nome": "PostgreSQL",
+          "icone": "postgresql",
+          "uso": "Memória compartilhada entre os aparelhos, hospedada no Neon."
+        },
+        {
+          "nome": "Vercel",
+          "icone": "vercel",
+          "uso": "Hospedagem do cérebro e do app, com uma nova versão a cada push."
+        },
+        {
+          "nome": "Gemini",
+          "uso": "IA principal, que conversa, resume e entende os pedidos."
+        },
+        {
+          "nome": "Ollama",
+          "uso": "IA local de reserva no PC, para quando faltar internet."
+        },
+        {
+          "nome": "Alexa Skills Kit",
+          "uso": "Skill que leva o Jarvis para o Echo Spot."
+        },
+        {
+          "nome": "Whisper e openWakeWord",
+          "uso": "Transcrição da fala e escuta do \"Hey Jarvis\", direto no PC."
+        }
+      ],
+      "imagens": []
+    }
+  },
+  {
     "slug": "portfolio",
     "nome": "Portfólio",
     "categoria": "Projeto pessoal",
@@ -242,7 +368,7 @@
     ],
     "privado": false,
     "links": [],
-    "destaque": true,
+    "destaque": false,
     "detalhes": {
       "numeros": [
         {
