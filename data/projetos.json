@@ -232,7 +232,7 @@
     "slug": "dashboard-metas-comerciais",
     "nome": "Dashboard Vendas Lotus On",
     "categoria": "Dashboard Power BI",
-    "status": "Em desenvolvimento",
+    "status": "Concluído",
     "descricao": "Dashboard em Power BI para a supervisora acompanhar os resultados dos corretores.",
     "imagem": "assets/img/projetos/dashboard.webp",
     "alt": "Visão geral do dashboard Vendas Lotus On, com indicadores, funil comercial, leads por mês e ranking de corretores",
