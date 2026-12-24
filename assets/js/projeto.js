@@ -78,6 +78,35 @@ function criarBotaoZoom(src, alt) {
   return botao;
 }
 
+// ---------- Vídeo curto ----------
+
+// Toca só enquanto está na tela; quem pediu menos movimento dá o play manualmente
+const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+const observadorVideo = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) target.pause();
+      else if (!semMovimento.matches) target.play().catch(() => {}); // o navegador pode bloquear
+    });
+  },
+  { threshold: 0.4 }
+);
+
+// Vídeo sem som, em loop; a imagem aparece como capa até ele carregar
+function criarVideo(src, capa, descricao) {
+  const video = criar("video", "vitrine-video");
+  video.src = src;
+  if (capa) video.poster = capa;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.controls = true;
+  video.preload = "none";
+  video.setAttribute("aria-label", descricao);
+  observadorVideo.observe(video);
+  return video;
+}
+
 // ---------- Aparecer ao rolar ----------
 
 // Observa os elementos e põe a classe "visivel" quando eles entram na tela
@@ -173,7 +202,11 @@ function montarFuncionalidades(lista, titulo) {
     comImagem.forEach((f, i) => {
       const li = criar("li", "vitrine-linha");
       const fig = criar("figure", "vitrine-imagem");
-      fig.append(criarBotaoZoom(f.imagem, f.alt || f.nome));
+      fig.append(
+        f.video
+          ? criarVideo(f.video, f.imagem, f.alt || f.nome)
+          : criarBotaoZoom(f.imagem, f.alt || f.nome)
+      );
       const texto = criar("div", "vitrine-texto");
       texto.append(
         criar("span", "etapa-pergunta", String(i + 1).padStart(2, "0")),
