@@ -188,7 +188,7 @@ Não é preciso mexer no HTML: basta editar os arquivos em `data/`.
 
 - `slug` é o identificador usado no endereço da página de detalhes (`projeto.html?id=nome-do-projeto`).
 - Com `"imagem": ""`, o card mostra "Imagem em breve".
-- O objeto `detalhes` preenche a página do projeto (`numeros`, `contexto`, `desafio`, `solucao`, `funcionalidades`, `tecnologias` e `imagens`). Os projetos que já estão no arquivo servem de exemplo completo.
+- O objeto `detalhes` preenche a página do projeto (`numeros`, `contexto`, `desafio`, `solucao`, `funcionalidades`, `tecnologias` e `imagens`). Os projetos que já estão no arquivo servem de exemplo completo. Uma funcionalidade também aceita `video` (toca sem som, em loop), e a `imagem` vira a capa dele.
 - A página principal mostra só os projetos com `"destaque": true`. A página `projetos.html` mostra todos.
 
 ### Novo certificado (`data/certificados.json`)
