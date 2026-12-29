@@ -65,12 +65,10 @@
   height: 100%;
   object-fit: contain; /* mostra o certificado inteiro: nunca corta, mesmo com outra proporção */
   background: var(--cert-card);
-  border: 1px solid rgba(240, 112, 24, 0.25);
-  border-radius: 1rem;
+  border: 1px solid rgba(244, 236, 228, 0.1);
+  border-radius: var(--raio);
   -webkit-user-drag: none;
-  transition:
-    border-color 0.6s ease,
-    box-shadow 0.6s ease;
+  transition: border-color 0.6s ease;
 }
 
 .slide[data-posicao="atual"] {
@@ -78,8 +76,7 @@
 }
 
 .slide[data-posicao="atual"] img {
-  border-color: rgba(240, 112, 24, 0.7);
-  box-shadow: 0 0 2.5rem rgba(240, 112, 24, 0.22);
+  border-color: rgba(244, 236, 228, 0.3);
 }
 
 .slide[data-posicao="anterior"] {
@@ -116,7 +113,7 @@
   translate: 0 -50%;
   padding: 0;
   border: 1px solid rgba(244, 236, 228, 0.25);
-  border-radius: 50%;
+  border-radius: var(--raio-botao);
   background: rgba(18, 16, 14, 0.75);
   color: var(--cert-texto);
   font: inherit;
@@ -190,10 +187,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 1.1rem;
-  border: 1px solid rgba(240, 112, 24, 0.55);
-  border-radius: 999px; /* formato de pílula */
-  background: rgba(240, 112, 24, 0.08);
-  color: var(--cert-laranja);
+  border: 1px solid var(--borda-botao);
+  border-radius: var(--raio-botao);
+  color: var(--cert-texto);
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
@@ -253,14 +249,6 @@
   padding: 7rem 1.25rem 4rem;
 }
 
-.galeria-rotulo {
-  margin: 0;
-  color: var(--cert-cinza);
-  font-family: var(--cert-fonte-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-}
-
 .galeria-pagina h1 {
   margin: 0.5rem 0 0.75rem;
   color: var(--cert-texto);
@@ -288,6 +276,11 @@
   outline-offset: 3px;
 }
 
+/* mesma folga da galeria de certificados na página "Todos os projetos" */
+.galeria-pagina .grade-projetos {
+  margin-top: 2.5rem;
+}
+
 .galeria-grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
@@ -304,22 +297,18 @@
   overflow: hidden;
   background: var(--cert-card);
   border: 1px solid rgba(244, 236, 228, 0.1);
-  border-left: 3px solid var(--cert-laranja);
-  border-radius: 1rem;
-  transition:
-    translate 0.25s ease,
-    box-shadow 0.25s ease;
+  border-radius: var(--raio);
+  transition: border-color 0.25s ease;
 }
 
 @media (hover: hover) {
   .galeria-card:hover {
-    translate: 0 -4px;
-    box-shadow: 0 0 1.5rem rgba(240, 112, 24, 0.18);
+    border-color: rgba(240, 112, 24, 0.6);
   }
 }
 
 .galeria-card:focus-within {
-  box-shadow: 0 0 1.5rem rgba(240, 112, 24, 0.18);
+  border-color: rgba(240, 112, 24, 0.6);
 }
 
 .galeria-imagem {
@@ -359,16 +348,7 @@
   margin-top: auto;      
 }
 
-/* ================= 3. Linha do resumo + botão (seção Projetos) ================= */
-
-.resumo-linha {
-  display: flex;
-  flex-wrap: wrap; /* no celular, o botão desce para a linha de baixo */
-  align-items: baseline; /* alinha o botão pela linha do texto */
-  gap: 0.75rem 1.25rem;
-}
-
-/* ================= 4. MOVIMENTO REDUZIDO (sempre por último) ================= */
+/* ================= 3. MOVIMENTO REDUZIDO (sempre por último) ================= */
 
 @media (prefers-reduced-motion: reduce) {
   .slide,

@@ -14,15 +14,10 @@ function urlSegura(url) {
   return typeof url === "string" && /^https?:\/\//.test(url);
 }
 
-// Rótulo pequeno em laranja, igual ao "03. TECNOLOGIAS" da página inicial
-function rotulo(texto) {
-  return criar("p", "eyebrow", texto);
-}
-
-// Seção com rótulo + título (o conteúdo é colocado depois)
-function novaSecao(textoRotulo, titulo) {
+// Seção com título (o conteúdo é colocado depois)
+function novaSecao(titulo) {
   const sec = criar("section", "projeto-secao");
-  sec.append(rotulo(textoRotulo), criar("h2", "", titulo));
+  sec.append(criar("h2", "", titulo));
   return sec;
 }
 
@@ -151,18 +146,6 @@ function montarTopo(projeto) {
   return topo;
 }
 
-// Faixa de números ("3 ferramentas", "3 perfis"...)
-function montarNumeros(numeros) {
-  if (!numeros || !numeros.length) return null;
-  const lista = criar("ul", "projeto-numeros");
-  numeros.forEach((n) => {
-    const li = criar("li");
-    li.append(criar("strong", "", n.valor), criar("span", "", n.rotulo));
-    lista.append(li);
-  });
-  return lista;
-}
-
 // Linha do tempo: Contexto → Desafio → Solução
 function montarHistoria(d) {
   const etapas = [
@@ -173,7 +156,7 @@ function montarHistoria(d) {
 
   if (!etapas.length) return null;
 
-  const sec = novaSecao("A história", "Do problema à solução");
+  const sec = novaSecao("Do problema à solução");
   const linha = criar("ol", "projeto-linha");
   etapas.forEach((e) => {
     const li = criar("li", "projeto-etapa");
@@ -192,14 +175,14 @@ function montarHistoria(d) {
 // Funcionalidades: com imagem vira linha em zigue-zague; sem imagem vira card
 function montarFuncionalidades(lista, titulo) {
   if (!lista || !lista.length) return null;
-  const sec = novaSecao("Funcionalidades", titulo || "O que o sistema faz");
+  const sec = novaSecao(titulo || "O que o sistema faz");
 
   const comImagem = lista.filter((f) => f.imagem);
   const semImagem = lista.filter((f) => !f.imagem);
 
   if (comImagem.length) {
     const vitrine = criar("ol", "projeto-vitrine");
-    comImagem.forEach((f, i) => {
+    comImagem.forEach((f) => {
       const li = criar("li", "vitrine-linha");
       const fig = criar("figure", "vitrine-imagem");
       fig.append(
@@ -209,7 +192,6 @@ function montarFuncionalidades(lista, titulo) {
       );
       const texto = criar("div", "vitrine-texto");
       texto.append(
-        criar("span", "etapa-pergunta", String(i + 1).padStart(2, "0")),
         criar("h3", "", f.nome),
         criar("p", "", f.descricao)
       );
@@ -235,7 +217,7 @@ function montarFuncionalidades(lista, titulo) {
 function montarTecnologias(lista) {
   const tecs = (lista || []).filter((t) => t && t.nome);
   if (!tecs.length) return null;
-  const sec = novaSecao("Por dentro", "Tecnologias e onde usei cada uma");
+  const sec = novaSecao("Tecnologias e onde usei cada uma");
   const grade = criar("ul", "projeto-tecs");
   tecs.forEach((t) => {
     const li = criar("li", "card-tec");
@@ -252,7 +234,7 @@ function montarTecnologias(lista) {
 function montarImagens(lista) {
   const imagens = (lista || []).filter((i) => i && i.src);
   if (!imagens.length) return null;
-  const sec = novaSecao("Telas", "Como ficou");
+  const sec = novaSecao("Como ficou");
   const grade = criar("div", "projeto-galeria");
   imagens.forEach((i) => {
     const fig = criar("figure", "projeto-figura");
@@ -295,7 +277,6 @@ async function iniciar() {
     const partes = [
       montarTopo(projeto),
       capa,
-      montarNumeros(d.numeros),
       montarHistoria(d),
       montarFuncionalidades(d.funcionalidades, d.tituloFuncionalidades),
       montarTecnologias(d.tecnologias),
