@@ -28,10 +28,9 @@ Site moderno, responsivo e profissional, pensado para recrutadores e empresas. E
 ## O que o site tem
 
 - **Página única com seis seções:** Início, Sobre mim, Tecnologias, Projetos, Certificados e Contato.
-- **Transição entre seções em tela cheia** no desktop (a seção atual sobe e a próxima entra de baixo com fade), controlada por JavaScript. Quando a janela é pequena, o JavaScript falha ou o sistema pede movimento reduzido, o site usa a rolagem normal. No celular, a rolagem é sempre a nativa.
 - **Carrossel de certificados** com o certificado central em destaque e os vizinhos nas laterais, controlado por setas, teclado (← →), toque e clique.
 - **Páginas de galeria** com todos os projetos (`projetos.html`) e todos os certificados (`certificados.html`).
-- **Página de detalhes de cada projeto** (`projeto.html?id=<slug>`), com contexto, desafio, solução, números, funcionalidades com prints e as tecnologias usadas.
+- **Página de detalhes de cada projeto** (`projeto.html?id=<slug>`), com contexto, desafio, solução, funcionalidades com prints e as tecnologias usadas.
 - **Formulário de contato com envio real de e-mail:** o site envia a mensagem para uma API em FastAPI, que valida os dados e envia o e-mail pelo Resend.
 - **Conteúdo separado do código:** projetos e certificados vivem em arquivos JSON, e os cards e as páginas são montados por JavaScript.
 
@@ -90,7 +89,7 @@ Visitante ──► Site estático (Vercel)
 
 ```text
 portfolio/
-├── index.html            # página principal (seções em tela cheia)
+├── index.html            # página principal (as seis seções)
 ├── projetos.html         # galeria com todos os projetos
 ├── projeto.html          # detalhes de um projeto (?id=<slug>)
 ├── certificados.html     # galeria com todos os certificados
@@ -99,7 +98,7 @@ portfolio/
 │   │   ├── style.css         # estilos gerais
 │   │   └── certificados.css  # carrossel e galerias
 │   ├── js/
-│   │   ├── main.js           # menu, progresso, fade e modo tela cheia
+│   │   ├── main.js           # menu, copiar e-mail, fade e cards de projeto
 │   │   ├── projetos.js       # cards de projeto (home e galeria)
 │   │   ├── projeto.js        # página de detalhes do projeto
 │   │   ├── certificados.js   # carrossel e galeria de certificados

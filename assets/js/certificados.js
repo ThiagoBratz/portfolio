@@ -135,7 +135,6 @@
     botaoProximo.addEventListener("click", () => irPara(indiceAtual + 1));
 
     // 2.5 Teclado: só funciona com o foco dentro do carrossel.
-    // stopPropagation impede que o evento suba até o modo tela cheia do main.js.
     carrossel.addEventListener("keydown", (evento) => {
       if (evento.key === "ArrowLeft") {
         irPara(indiceAtual - 1);

@@ -8,9 +8,11 @@
   --texto: #f4ece4;
   --cinza: #a2a29c;
   --borda: rgba(244, 236, 228, 0.1);
-    --erro: #ff7b72;
+  --borda-botao: rgba(244, 236, 228, 0.28);
+  --erro: #ff7b72;
   --sucesso: #7ee2a8;
-  --raio: 16px;
+  --raio: 10px;       /* cards e imagens */
+  --raio-botao: 6px;  /* menu, botões, etiquetas e campos */
   --largura: 78rem;
 
   --fonte-texto: "Inter", system-ui, sans-serif;
@@ -87,7 +89,7 @@ body > a:first-child {
   padding: 0.5rem 1rem;
   background: var(--laranja);
   color: var(--bg);
-  border-radius: 8px;
+  border-radius: var(--raio-botao);
   z-index: 100;
 }
 
@@ -140,7 +142,7 @@ nav ul {
   list-style: none;
   background: var(--card);
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--raio-botao);
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
@@ -153,7 +155,7 @@ nav ul::-webkit-scrollbar {
 nav a {
   display: block;
   padding: 0.5rem 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--raio-botao);
   font-size: 0.9rem;
   color: var(--cinza);
   text-decoration: none;
@@ -167,7 +169,6 @@ nav a:focus-visible {
 
 /* ========== 5. SEÇÕES E TÍTULOS ========== */
 section {
-  min-height: 100svh;
   max-width: var(--largura);
   margin-inline: auto;
   padding: 4rem 1.25rem;
@@ -200,130 +201,62 @@ section p {
   max-width: 65ch;
 }
 
-/* rótulo pequeno acima dos títulos: "02. SOBRE MIM" */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0 0 0.75rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--laranja);
-}
-
-.eyebrow::after {
-  content: "";
-  flex: 1;
-  max-width: 10rem;
-  height: 1px;
-  background: var(--borda);
-}
-
 /* palavra em laranja dentro de um título */
 .destaque {
   color: var(--laranja);
-}
-
-.resumo {
-  margin: 0 0 2rem;
-  font-size: 1.1rem;
 }
 
 .secao-topo {
   margin-bottom: 1rem;
 }
 
+/* título à esquerda e botão à direita (seção Projetos) */
+.titulo-linha {
+  display: flex;
+  flex-wrap: wrap; /* no celular, o botão desce para a linha de baixo */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.titulo-linha h2 {
+  margin: 0;
+}
+
 /* ========== 6. HERO ========== */
 #inicio {
+  min-height: calc(100svh - 5rem); /* só a abertura ocupa a tela inteira */
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2rem;
 }
 
-/* caixa que agrupa notebook + anéis + ícones flutuantes */
-.hero-visual {
-  position: relative;
+/* notebook que flutua ao lado do texto */
+.hero-arte {
+  display: block;
   width: 100%;
   max-width: 34rem;
+  height: auto;
   margin-inline: auto;
 }
 
-.hero-arte {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* etiqueta "Em constante evolução" */
-.etiqueta {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  margin: 0 0 1rem;
-  padding: 0.3rem 0.8rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--laranja);
-  border: 1px solid rgba(240, 112, 24, 0.4);
-  border-radius: 999px;
-}
-
-/* bolinha que pulsa */
-.etiqueta::before {
-  content: "";
-  flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-right: 0.5rem;
-  background: var(--laranja);
-  border-radius: 50%;
-  animation: pulsar 1.8s ease-in-out infinite;
-}
-
-/* onda que sai da bolinha: fica exatamente em cima dela e cresce.
-   Anima só transform e opacity, que a placa de vídeo faz sozinha;
-   animar box-shadow obrigava o navegador a redesenhar a tela a cada quadro. */
-.etiqueta::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0.8rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-top: -0.225rem;
-  background: rgba(240, 112, 24, 0.6);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: onda 1.8s ease-out infinite;
-}
-
-@keyframes pulsar {
+/* sobe e desce devagar. Usa "translate" (e não "transform") para não brigar
+   com o transform que o elemento já tenha, como a inclinação da foto */
+@keyframes flutuar {
   0%,
   100% {
-    opacity: 1;
+    translate: 0 0;
   }
   50% {
-    opacity: 0.45;
+    translate: 0 -10px;
   }
 }
 
-@keyframes onda {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  50%,
-  100% {
-    transform: scale(2.7);
-    opacity: 0;
-  }
+.flutuar {
+  animation: flutuar var(--duracao, 6s) ease-in-out infinite;
+  animation-delay: var(--atraso, 0s);
 }
 
 /* frase de destaque do hero */
@@ -334,15 +267,7 @@ section p {
   color: var(--texto);
 }
 
-/* GitHub e LinkedIn do hero */
-.conectar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.25rem;
-  margin-top: 1.5rem;
-}
-
+/* GitHub e LinkedIn */
 .redes {
   display: flex;
   gap: 0.75rem;
@@ -354,57 +279,17 @@ section p {
 .rede {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--texto);
-  background: #0c0b09;
-  border: 1px solid var(--borda);
-  border-radius: 50%;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--borda-botao);
+  border-radius: var(--raio-botao);
+  transition: border-color 0.2s, color 0.2s;
 }
 
 .rede:hover {
-  transform: translateY(-2px);
+  color: var(--laranja);
   border-color: var(--laranja);
-  box-shadow: 0 0 18px rgba(240, 112, 24, 0.35);
-}
-
-.rede-linkedin {
-  background: #0a66c2;
-  border-color: transparent;
-}
-
-/* versão quadrada, usada na seção de contato */
-.rede-quadrada {
-  width: 3.75rem;
-  height: 3.75rem;
-  background: var(--card);
-  border-radius: 16px;
-}
-
-.rede-quadrada.rede-linkedin {
-  background: var(--card);
-  border-color: var(--borda);
-}
-
-.rede-quadrada.rede-linkedin .icone {
-  color: #3b9cff;
-}
-
-.conectar-texto {
-  padding-left: 1rem;
-  border-left: 2px solid var(--laranja);
-}
-
-.conectar-texto p {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-.conectar-texto .conectar-titulo {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--texto);
 }
 
 /* ========== 7. BOTÕES ========== */
@@ -434,7 +319,7 @@ section p {
   color: var(--bg);
   background: var(--laranja);
   border: 1px solid var(--laranja);
-  border-radius: 999px;
+  border-radius: var(--raio-botao);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
@@ -453,11 +338,11 @@ section p {
 .botao-secundario {
   color: var(--texto);
   background: transparent;
-  border-color: rgba(240, 112, 24, 0.5);
+  border-color: var(--borda-botao);
 }
 
 .botao-secundario:hover {
-  background: rgba(240, 112, 24, 0.12);
+  background: transparent;
   border-color: var(--laranja);
 }
 
@@ -551,37 +436,24 @@ section p {
   border-radius: 50%;
 }
 
-/* ========== 9. CARDS (base compartilhada) ========== */
-.card-tech,
-.card-projeto,
-.card-certificado {
+/* ========== 9. CARDS ========== */
+.card-projeto {
   background: var(--card);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
 }
 
 /* ========== 10. TECNOLOGIAS ========== */
-.tech-layout {
+/* cada grupo é uma linha separada por um fio, sem caixa em volta */
+.linha-tech {
   display: grid;
-  gap: 2rem;
-}
-
-.grade-tech {
-  display: grid;
-  gap: 1rem;
-}
-
-.card-tech {
-  display: flex;
-  flex-direction: column;
   gap: 1.25rem;
-  padding: 1.25rem;
-  border-left: 4px solid var(--laranja);
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--borda);
 }
 
-.card-tech-info p {
+.linha-tech h3 {
   margin: 0;
-  font-size: 0.9rem;
 }
 
 .icones-tech {
@@ -607,19 +479,6 @@ section p {
 .icones-tech img {
   width: 2.5rem;
   height: 2.5rem;
-}
-
-/* arte </> + anéis + ícones: só aparece em telas grandes */
-.tech-visual {
-  display: none;
-}
-
-.tech-arte {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ========== 11. PROJETOS ========== */
@@ -650,9 +509,7 @@ section p {
   font-family: var(--fonte-mono);
   font-size: 0.85rem;
   color: var(--cinza);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 12px, rgba(244, 236, 228, 0.03) 12px 24px),
-    #0c0b09;
+  background: #0c0b09;
 }
 
 .projeto-corpo {
@@ -660,18 +517,7 @@ section p {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
-}
-
-/* barra laranja à esquerda, só na parte do texto */
-.projeto-corpo::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background: var(--laranja);
+  padding: 1.25rem;
 }
 
 .projeto-corpo p {
@@ -682,15 +528,6 @@ section p {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--texto);
-}
-
-.selo {
-  width: fit-content;
-  padding: 0.15rem 0.8rem;
-  font-size: 0.85rem;
-  color: var(--laranja-claro);
-  border: 1px solid rgba(240, 112, 24, 0.6);
-  border-radius: 999px;
 }
 
 /* etiquetas (chips) de tecnologias */
@@ -708,46 +545,9 @@ section p {
   font-family: var(--fonte-mono);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--laranja-claro);
-  border: 1px solid rgba(240, 112, 24, 0.6);
-  border-radius: 999px;
-}
-
-/* ========== 12. CERTIFICADOS ========== */
-.grade-certificados {
-  display: grid;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-}
-
-/* linha laranja fina com brilho suave nos cards de destaque */
-.card-certificado {
-  overflow: hidden;
-  border-color: rgba(240, 112, 24, 0.5);
-  box-shadow: 0 0 28px rgba(240, 112, 24, 0.15);
-}
-
-.certificado-imagem {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  background: #0c0b09;
-  border-bottom: 1px solid var(--borda);
-}
-
-.certificado-corpo {
-  padding: 1.25rem;
-}
-
-.certificado-corpo p {
-  margin: 0 0 0.35rem;
-}
-
-.certificado-corpo a {
-  display: inline-block;
-  margin-top: 0.5rem;
+  color: var(--cinza);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-botao);
 }
 
 /* ========== 13. CONTATO ========== */
@@ -768,7 +568,7 @@ section p {
   padding: 1.25rem;
   background: rgba(24, 21, 15, 0.85);
   border: 1px solid rgba(240, 112, 24, 0.5);
-  border-radius: 28px;
+  border-radius: var(--raio);
   box-shadow: 0 0 40px rgba(240, 112, 24, 0.15);
 }
 
@@ -792,7 +592,7 @@ section p {
   text-decoration: none;
   background: var(--bg);
   border: 1px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--raio-botao);
 }
 
 .linha-campo .icone {
@@ -807,11 +607,23 @@ a.linha-campo:hover {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  font-size: clamp(0.85rem, 3.6vw, 1rem);
   color: var(--texto);
   text-decoration: none;
 }
 
-/* assunto: botões de escolha em formato de pílula */
+/* ícones quadrados maiores, só no contato */
+.rede-quadrada {
+  width: 3.75rem;
+  height: 3.75rem;
+  background: var(--card);
+}
+
+.rede-quadrada.rede-linkedin .icone {
+  color: #3b9cff;
+}
+
+/* assunto: botões de escolha */
 .assuntos {
   min-width: 0;
   margin: 0;
@@ -845,7 +657,7 @@ a.linha-campo:hover {
   font-size: 0.9rem;
   color: var(--texto);
   border: 1px solid var(--borda);
-  border-radius: 999px;
+  border-radius: var(--raio-botao);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -875,7 +687,7 @@ textarea {
   color: var(--texto);
   background: var(--bg);
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--raio-botao);
 }
 
 textarea {
@@ -955,108 +767,11 @@ footer {
   color: var(--laranja-claro);
 }
 
-/* linha de progresso no topo */
-.progresso {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--laranja);
-  transform: scaleX(0);
-  transform-origin: left;
-  z-index: 100;
-}
-
 /* item ativo do menu */
 header nav a.ativo {
   color: var(--laranja);
   background: rgba(240, 112, 24, 0.15);
 }
-
-/* flutuação e anéis */
-/* usa a propriedade "translate" (e não "transform") para não brigar
-   com o transform que o elemento já tenha: inclinação da foto, revelar etc. */
-@keyframes flutuar {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
-  }
-}
-
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.flutuar {
-  animation: flutuar var(--duracao, 6s) ease-in-out infinite;
-  animation-delay: var(--atraso, 0s);
-}
-
-/* anéis laranja que giram devagar atrás da imagem.
-   "translate" (propriedade própria) centraliza sem brigar com o "transform" da animação */
-.anel {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border: 2px solid rgba(240, 112, 24, 0.16);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: girar var(--giro, 40s) linear infinite;
-}
-
-.anel-1 {
-  width: 66%;
-  border-top-color: rgba(240, 112, 24, 0.8);
-  border-right-color: rgba(240, 112, 24, 0.4);
-}
-
-.anel-2 {
-  width: 82%;
-  --giro: 60s;
-  animation-direction: reverse;
-  border-bottom-color: rgba(240, 112, 24, 0.55);
-  border-left-color: rgba(240, 112, 24, 0.3);
-}
-
-/* ícones flutuantes: cartõezinhos escuros com o ícone real da tecnologia */
-.icone-flutuante {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  background: rgba(24, 21, 15, 0.92);
-  border: 1px solid rgba(240, 112, 24, 0.45);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(240, 112, 24, 0.18);
-}
-
-.icone-flutuante img {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-/* posição de cada ícone no hero */
-.icone-python  { top: 6%;     left: 4%; }
-.icone-fastapi { top: 10%;    right: 2%; }
-.icone-html    { bottom: 24%; left: 0; }
-.icone-git     { bottom: 6%;  right: 10%; }
-.icone-vscode  { top: 46%;    right: 0; }
-
-/* posição de cada ícone na arte </> */
-.icone-javascript { top: 8%;    left: 4%; }
-.icone-postgresql { top: 14%;   right: 2%; }
-.icone-docker     { bottom: 8%; left: 18%; }
 
 /* entrada com fade ao rolar (só funciona se o JS estiver ativo) */
 .js .revelar {
@@ -1080,180 +795,8 @@ header nav a.ativo {
 }
 
 @media (hover: hover) {
-  .card-tech:hover {
-    border-color: rgba(240, 112, 24, 0.6);
-    border-left-color: var(--laranja);
-    box-shadow: 0 0 24px rgba(240, 112, 24, 0.15);
-  }
-
   .icones-tech li:hover img {
     transform: translateY(-4px);
-  }
-}
-
-/* ========== 13C. MODO TELA CHEIA (o JavaScript põe a classe .modo-slides no <html>) ========== */
-/* medição: o JS desliga o fade por um instante para medir a altura real do conteúdo */
-.medindo .revelar,
-.medindo main > section {
-  transform: none !important;
-  transition: none !important;
-}
-
-.sem-transicao main > section,
-.sem-transicao .progresso {
-  transition: none !important;
-}
-
-.modo-slides,
-.modo-slides body {
-  height: 100%;
-  overflow: hidden;
-}
-
-.modo-slides main {
-  position: fixed;
-  inset: 0;
-}
-
-/* todas as seções ficam empilhadas na tela; só a ".ativa" aparece */
-.modo-slides main > section {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 0;
-  /* em cima: espaço do menu; embaixo: espaço do botão "próxima seção" */
-  padding: 5.5rem 2rem 4.25rem;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  /* seção "depois" (ainda não visitada): espera embaixo */
-  transform: translateY(70px);
-  /* ao sair: some rápido e só fica invisível depois da animação */
-  transition:
-    opacity 0.6s ease,
-    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
-    visibility 0s linear 0.9s;
-}
-
-/* seção "antes" (já visitada): espera em cima */
-.modo-slides main > section.antes {
-  transform: translateY(-70px);
-}
-
-/* seção atual: entra com um pequeno atraso, fade-in de ~1 s */
-.modo-slides main > section.ativa {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-  transition:
-    opacity 0.9s ease 0.1s,
-    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s,
-    visibility 0s;
-}
-
-.modo-slides .progresso {
-  transition: transform 0.9s ease;
-}
-
-/* o JS move o foco para a seção que entrou (para teclado e leitor de tela);
-   a seção inteira não precisa de contorno, só os botões e links dentro dela */
-.modo-slides main > section:focus {
-  outline: none;
-}
-
-/* Compactação: só entra quando a janela é baixa demais para o layout normal.
-   O JavaScript tenta primeiro sem ela; se não couber, liga a classe .compacto e mede de novo. */
-.modo-slides.compacto h2 {
-  margin-bottom: 1rem;
-}
-
-.modo-slides.compacto .resumo {
-  margin-bottom: 1.25rem;
-}
-
-.modo-slides.compacto .grade-certificados {
-  margin-bottom: 1.25rem;
-}
-
-.modo-slides.compacto .certificado-imagem {
-  aspect-ratio: auto;
-  height: clamp(9rem, 30vh, 20rem);
-}
-
-.modo-slides.compacto .card-contato {
-  gap: 1rem;
-  padding: 1.5rem 2rem;
-}
-
-.modo-slides footer {
-  display: none;
-}
-
-/* indicação da próxima seção: nome em maiúsculas + linha fina, como na referência */
-.proxima {
-  display: none;
-}
-
-.modo-slides .proxima {
-  position: fixed;
-  bottom: 0.75rem;
-  left: 50%;
-  z-index: 10;
-  translate: -50% 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 1rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--cinza);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.modo-slides .proxima:hover {
-  color: var(--texto);
-}
-
-.proxima-linha {
-  display: block;
-  width: 1px;
-  height: 1.5rem;
-  background: linear-gradient(var(--laranja), transparent);
-  transform-origin: top;
-  animation: linha-descendo 1.8s ease-in-out infinite;
-}
-
-/* na última seção ("voltar ao início") a linha fica em cima e o texto embaixo */
-.proxima[data-ultima="true"] {
-  flex-direction: column-reverse;
-}
-
-.proxima[data-ultima="true"] .proxima-linha {
-  background: linear-gradient(transparent, var(--laranja));
-  transform-origin: bottom;
-}
-
-@keyframes linha-descendo {
-  0% {
-    transform: scaleY(0);
-    opacity: 1;
-  }
-  60% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
   }
 }
 
@@ -1278,7 +821,7 @@ header nav a.ativo {
   color: var(--texto);
   text-decoration: none;
   border: 1px solid rgba(240, 112, 24, 0.5);
-  border-radius: 999px;
+  border-radius: var(--raio-botao);
   transition:
     background-color 0.2s,
     border-color 0.2s;
@@ -1304,21 +847,21 @@ header nav a.ativo {
 
 /* ========== 14. TELAS MÉDIAS (a partir de 768px) ========== */
 @media (min-width: 48rem) {
-  /* cabeçalho vira uma única pílula centralizada com o menu */
+  /* cabeçalho vira uma única caixa centralizada com o menu */
   header {
     top: 0.75rem;
     flex-direction: row;
     width: fit-content;
     max-width: calc(100% - 2rem);
     margin: 0.75rem auto 0;
-    padding: 0.3rem 0.5rem;
+    padding: 0.3rem;
     background: rgba(24, 21, 15, 0.8);
     border: 1px solid var(--borda);
-    border-radius: 999px;
+    border-radius: var(--raio);
     backdrop-filter: blur(10px);
   }
 
-  /* o menu deixa de ter pílula própria: a pílula agora é o cabeçalho */
+  /* o menu deixa de ter caixa própria: a caixa agora é o cabeçalho */
   nav ul {
     padding: 0;
     background: transparent;
@@ -1329,23 +872,8 @@ header nav a.ativo {
     padding: 6rem 2rem;
   }
 
-  .grade-certificados {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .card-contato {
     padding: 2rem;
-  }
-
-  .icone-flutuante {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 16px;
-  }
-
-  .icone-flutuante img {
-    width: 2rem;
-    height: 2rem;
   }
 }
 
@@ -1358,10 +886,6 @@ header nav a.ativo {
     gap: 2rem;
   }
 
-  .hero-visual {
-    max-width: none;
-  }
-
   #sobre {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
@@ -1369,29 +893,13 @@ header nav a.ativo {
     gap: 4rem;
   }
 
-  .tech-layout {
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  .hero-arte {
+    max-width: none;
+  }
+
+  .linha-tech {
+    grid-template-columns: 14rem 1fr;
     align-items: center;
-  }
-
-  /* cada card: título à esquerda, ícones à direita */
-  .card-tech {
-    flex-direction: row;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .card-tech-info {
-    flex: 0 0 14rem;
-    padding-right: 1.5rem;
-    border-right: 1px solid var(--borda);
-  }
-
-  .tech-visual {
-    position: relative;
-    display: block;
-    scale: 1.05;          /* tamanho */
-    translate: 1.5rem 0;  /* deslocamento para a direita */
   }
 
   .grade-projetos {
@@ -1404,33 +912,6 @@ header nav a.ativo {
     align-items: center;
     gap: 4rem;
   }
-}
-
-/* ========== 15B. TELAS MUITO GRANDES (a partir de 1280px) ========== */
-@media (min-width: 80rem) {
-  /* mais espaço para a arte </>, mantendo os cards confortáveis */
-   .tech-visual {
-    translate: 1.5rem 0; /* 24px: cabe nos ~30px de folga, sem ser cortado */
-  }
-}
-
-/* ========== 16. ACESSIBILIDADE: MENOS MOVIMENTO (sempre por último) ========== */
-/* Telas grandes: quanto mais largura, mais o símbolo cresce e se afasta dos cards */
-@media (min-width: 90rem) {            /* 1440px */
-  #tecnologias { overflow: visible; }  /* deixa a arte passar da caixa da seção */
-  .tech-visual { scale: 1.15; translate: 4rem 0; }
-}
-
-@media (min-width: 96rem) {            /* 1536px */
-  .tech-visual { scale: 1.2; translate: 6rem 0; }
-}
-
-@media (min-width: 120rem) {           /* 1920px */
-  .tech-visual { scale: 1.3; translate: 8rem 0; }
-}
-
-@media (min-width: 160rem) {           /* 2560px */
-  .tech-visual { scale: 1.4; translate: 12rem 0; }
 }
 
 /* ========== 17. CARD DE PROJETO: BOTÃO DE DETALHES ========== */
@@ -1466,7 +947,7 @@ header nav a.ativo {
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 50%;
+  border-radius: var(--raio-botao);
   background: var(--bg-2);
   color: var(--texto);
   border: 1px solid rgb(240 112 24 / 0.5);
@@ -1528,7 +1009,6 @@ header nav a.ativo {
 }
 
 .projeto-chips,
-.projeto-numeros,
 .projeto-linha,
 .projeto-funcoes,
 .projeto-tecs {
@@ -1548,9 +1028,9 @@ header nav a.ativo {
   padding: 0.25rem 0.8rem;
   font-family: var(--fonte-mono);
   font-size: 0.8rem;
-  color: var(--laranja-claro);
-  border: 1px solid rgb(240 112 24 / 0.6);
-  border-radius: 999px;
+  color: var(--cinza);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-botao);
 }
 
 .projeto-link {
@@ -1560,7 +1040,7 @@ header nav a.ativo {
   color: var(--laranja);
   text-decoration: none;
   border: 1px solid rgb(240 112 24 / 0.6);
-  border-radius: 999px;
+  border-radius: var(--raio-botao);
 }
 
 .projeto-link:hover {
@@ -1580,17 +1060,15 @@ header nav a.ativo {
   width: 100%;
   height: auto;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--raio);
 }
 
 .projeto-capa {
   margin: 1.5rem 0;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
 }
 
-/* ----- Seções (sem a altura de tela cheia da regra global "section") ----- */
+/* ----- Seções (sem o espaçamento da regra global "section") ----- */
 .projeto-secao {
-  min-height: 0;
   max-width: none;
   margin: 4.5rem 0 0;
   padding: 0;
@@ -1604,35 +1082,6 @@ header nav a.ativo {
 .projeto-secao p {
   max-width: none;
   line-height: 1.7;
-}
-
-/* ----- Números ----- */
-.projeto-numeros {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem;
-}
-
-.projeto-numeros li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 1.25rem;
-  background: var(--card);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-}
-
-.projeto-numeros strong {
-  font-family: var(--fonte-mono);
-  font-size: 2.25rem;
-  line-height: 1;
-  color: var(--laranja);
-}
-
-.projeto-numeros span {
-  font-size: 0.9rem;
-  color: var(--cinza);
 }
 
 /* ----- Linha do tempo (Contexto → Desafio → Solução) ----- */
@@ -1651,7 +1100,7 @@ header nav a.ativo {
   bottom: 1rem;
   left: 1.2rem;
   width: 2px;
-  background: linear-gradient(var(--laranja), rgb(240 112 24 / 0.1));
+  background: rgb(240 112 24 / 0.4);
 }
 
 .projeto-etapa {
@@ -1660,7 +1109,7 @@ header nav a.ativo {
   background: var(--card);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 .etapa-numero {
@@ -1699,6 +1148,24 @@ header nav a.ativo {
   color: #d8cfc6;
 }
 
+/* ----- Celular: linha do tempo mais estreita ----- */
+@media (max-width: 600px) {
+  .projeto-linha {
+    padding-left: 2.75rem;
+  }
+
+  .projeto-linha::before {
+    left: 0.95rem;
+  }
+
+  .etapa-numero {
+    left: -2.75rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+}
+
 /* ----- Cards de funcionalidades (as que não têm imagem) ----- */
 .projeto-funcoes {
   display: grid;
@@ -1710,9 +1177,8 @@ header nav a.ativo {
   padding: 1.25rem;
   background: var(--card);
   border: 1px solid var(--borda);
-  border-top: 3px solid var(--laranja);
   border-radius: var(--raio);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 .card-funcao p {
@@ -1735,7 +1201,7 @@ header nav a.ativo {
   background: var(--card);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 .card-tec h3 {
@@ -1756,8 +1222,7 @@ header nav a.ativo {
   height: 3.25rem;
   background: var(--bg);
   border: 1px solid var(--borda);
-  border-radius: 12px;
-  transition: transform 0.25s ease;
+  border-radius: var(--raio-botao);
 }
 
 .tec-icone img {
@@ -1795,16 +1260,6 @@ header nav a.ativo {
   .card-funcao:hover,
   .card-tec:hover {
     border-color: rgb(240 112 24 / 0.6);
-    box-shadow: 0 0 24px rgb(240 112 24 / 0.15);
-  }
-
-  .card-funcao:hover,
-  .card-tec:hover {
-    transform: translateY(-4px);
-  }
-
-  .card-tec:hover .tec-icone {
-    transform: scale(1.1) rotate(-4deg);
   }
 }
 
@@ -1818,24 +1273,6 @@ header nav a.ativo {
   from {
     opacity: 0;
     transform: translateY(24px);
-  }
-}
-
-/* ----- Celular: linha do tempo mais estreita ----- */
-@media (max-width: 600px) {
-  .projeto-linha {
-    padding-left: 2.75rem;
-  }
-
-  .projeto-linha::before {
-    left: 0.95rem;
-  }
-
-  .etapa-numero {
-    left: -2.75rem;
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.75rem;
   }
 }
 
@@ -1861,8 +1298,6 @@ header nav a.ativo {
   background: var(--card);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45), 0 0 40px rgb(240 112 24 / 0.08);
-  transition: transform 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .vitrine-texto h3 {
@@ -1877,7 +1312,7 @@ header nav a.ativo {
   padding: 0;
   background: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--raio-botao);
   cursor: zoom-in;
 }
 
@@ -1885,14 +1320,14 @@ header nav a.ativo {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--raio-botao);
 }
 
 .vitrine-video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--raio-botao);
 }
 
 .botao-zoom:focus-visible {
@@ -1900,7 +1335,7 @@ header nav a.ativo {
   outline-offset: 4px;
 }
 
-/* ----- Computador: zigue-zague + inclinação 3D + flutuar ----- */
+/* ----- Computador: zigue-zague ----- */
 @media (min-width: 800px) {
   .vitrine-linha {
     grid-template-columns: 1.4fr 1fr;
@@ -1914,33 +1349,6 @@ header nav a.ativo {
 
   .vitrine-linha:nth-child(even) .vitrine-imagem {
     order: 2;
-  }
-
-  /* a imagem "olha" para o texto */
-  .vitrine-linha:nth-child(odd) .vitrine-imagem {
-    transform: perspective(1200px) rotateY(6deg);
-  }
-
-  .vitrine-linha:nth-child(even) .vitrine-imagem {
-    transform: perspective(1200px) rotateY(-6deg);
-  }
-
-  /* flutua devagar, como a foto e o notebook da página inicial */
-  .vitrine-linha .botao-zoom {
-    animation: flutuar 6s ease-in-out infinite;
-  }
-
-  .vitrine-linha:nth-child(even) .botao-zoom {
-    animation-delay: -3s; /* uma sobe enquanto a outra desce */
-  }
-}
-
-/* hover: a imagem endireita e acende o brilho laranja */
-@media (hover: hover) {
-  .vitrine-linha .vitrine-imagem:hover {
-    transform: perspective(1200px) rotateY(0) scale(1.02);
-    border-color: rgb(240 112 24 / 0.6);
-    box-shadow: 0 20px 50px rgb(0 0 0 / 0.45), 0 0 40px rgb(240 112 24 / 0.25);
   }
 }
 
@@ -1975,7 +1383,7 @@ header nav a.ativo {
   max-width: 100%;
   max-height: 85vh;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--raio);
 }
 
 .visor-fechar {
@@ -1989,7 +1397,7 @@ header nav a.ativo {
   color: var(--texto);
   background: var(--card);
   border: 1px solid var(--borda);
-  border-radius: 50%;
+  border-radius: var(--raio-botao);
   cursor: pointer;
 }
 
@@ -2000,19 +1408,19 @@ header nav a.ativo {
 
 /* ----- Quem pediu menos movimento no sistema: tudo parado ----- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .entrar,
-  .vitrine-linha .botao-zoom,
-  .flutuar,
-  .anel,
-  .etiqueta::before,
-  .etiqueta::after,
-  .proxima-linha {
+  .flutuar {
     animation: none;
   }
 
-  /* sem a animação, a onda ficaria parada em cima da bolinha */
-  .etiqueta::after {
-    display: none;
+  .js .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .ao-rolar {

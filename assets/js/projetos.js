@@ -55,6 +55,8 @@ function ehGithub(url) {
   return /^https:\/\/github\.com\//.test(url);
 }
 
+const MAX_ETIQUETAS = 3; // o card mostra só as principais; a lista completa fica na página de detalhes
+
 // comFade = true na index.html (o card aparece com fade ao rolar);
 function criarCardProjeto(p, comFade = true) {
   const card = criarElemento("article", comFade ? "card-projeto revelar" : "card-projeto");
@@ -81,7 +83,7 @@ function criarCardProjeto(p, comFade = true) {
   const linkGithub = links.find((l) => ehGithub(l.url));
   const outrosLinks = links.filter((l) => l !== linkGithub);
 
-  // botões redondos que aparecem no hover da imagem (lado a lado)
+  // botões que aparecem no hover da imagem (lado a lado)
   const acoes = criarElemento("div", "projeto-acoes");
 
   // botão de documento: só existe se o projeto tiver "slug" no JSON
@@ -116,7 +118,7 @@ function criarCardProjeto(p, comFade = true) {
 
   const etiquetas = criarElemento("ul", "etiquetas");
   etiquetas.setAttribute("aria-label", `Tecnologias do ${p.nome}`);
-  (p.tecnologias || []).forEach((t) => etiquetas.append(criarElemento("li", "", t)));
+  (p.tecnologias || []).slice(0, MAX_ETIQUETAS).forEach((t) => etiquetas.append(criarElemento("li", "", t)));
   corpo.append(etiquetas);
 
   // demais links (que não são do GitHub) continuam como texto embaixo

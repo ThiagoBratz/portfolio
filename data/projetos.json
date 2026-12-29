@@ -19,20 +19,6 @@
     "links": [],
     "destaque": true,
     "detalhes": {
-      "numeros": [
-        {
-          "valor": "4",
-          "rotulo": "ferramentas reunidas num único sistema"
-        },
-        {
-          "valor": "3",
-          "rotulo": "perfis de acesso: repasse, vendas e administrador"
-        },
-        {
-          "valor": "3",
-          "rotulo": "times da Lotus usando no dia a dia"
-        }
-      ],
       "contexto": "Sou estagiário de CCA na Lotus Incorporadora e trabalho com repasse e financiamento imobiliário. Boa parte da rotina do setor dependia de planilhas e contas manuais, cada tarefa num arquivo diferente, com fórmulas que poucas pessoas entendiam. Comecei o Lotools para juntar essas ferramentas num único sistema, com login e a identidade visual da empresa.",
       "desafio": "As regras de negócio estavam espalhadas pelas planilhas e cheias de exceções: cada empreendimento tem alíquotas e tabelas próprias, que mudam todo mês, e alguns casos têm isenção de ITBI ou desconto no registro. Os dados do aditivo estavam presos num extrato em PDF. Por lidar com dados de clientes, o sistema precisava de login seguro e acessos por setor. E eu aprendi tudo isso no caminho, começando sem experiência com APIs, banco de dados ou deploy.",
       "solucao": "Reuni as ferramentas com o mesmo layout e a mesma navegação. Cada perfil vê só o que precisa, cada ferramenta tem um tutorial com imagens, e os cálculos ficam separados das telas, com testes automatizados comparados com as planilhas originais.",
@@ -136,20 +122,6 @@
     ],
     "destaque": true,
     "detalhes": {
-      "numeros": [
-        {
-          "valor": "3",
-          "rotulo": "aparelhos com a mesma memória: iPhone, PC e Alexa"
-        },
-        {
-          "valor": "R$ 0",
-          "rotulo": "de custo: só serviços com plano grátis"
-        },
-        {
-          "valor": "97",
-          "rotulo": "verificações automáticas do cérebro e da Alexa"
-        }
-      ],
       "contexto": "Eu queria um assistente inspirado no JARVIS do Homem de Ferro, para usar de verdade no dia a dia: ver a agenda, as tarefas, os e-mails e o clima sem abrir vários aplicativos. Além disso, já fazia um tempo que eu achava a Alexa meio \"burra\", e integrar o Jarvis a ela resolveu totalmente esse problema. Também é o meu primeiro projeto feito 100% com IA. O código foi escrito pelo Claude, da Anthropic, a partir das minhas decisões: eu defini o que construir e em que ordem, escolhi entre as opções, configurei os serviços e testei tudo nos meus aparelhos.",
       "desafio": "Na primeira versão, a Alexa só respondia com o meu PC ligado. Quando ela foi para a nuvem, eu passei a ter dois assistentes que não se conheciam. A IA também errava: dizia que fazia frio com 30 °C e confirmava ações que não tinha feito. E tudo precisava caber em planos gratuitos, sem deixar nenhuma chave no repositório.",
       "solucao": "Escolhi um cérebro único na nuvem, com o iPhone, o PC e a Alexa como entradas dele e a memória num banco PostgreSQL. Clima, agenda e hora são montados por código, a partir dos dados, e a IA fica com a conversa e os resumos. O que não tem volta, como apagar um evento, depende do meu \"sim\". O projeto parte do OpenJarvis, de código aberto, usado como dependência.",
@@ -267,22 +239,8 @@
     ],
     "destaque": true,
     "detalhes": {
-      "numeros": [
-        {
-          "valor": "0",
-          "rotulo": "frameworks: HTML, CSS e JavaScript puros"
-        },
-        {
-          "valor": "10",
-          "rotulo": "etapas, do conteúdo à publicação"
-        },
-        {
-          "valor": "4",
-          "rotulo": "páginas: início, projetos, detalhes e certificados"
-        }
-      ],
       "contexto": "Comecei a estudar programação em setembro de 2026 e, poucos meses depois, já tinha o Lotools rodando na Lotus. Só que ele é privado: não dava para mandar o link do repositório para um recrutador. Eu precisava de um lugar para mostrar quem eu sou, o que já construí e o que estou estudando. Decidi fazer esse lugar do zero, e usar o próprio portfólio como projeto de estudo.",
-      "desafio": "Quase tudo aqui era novo para mim: layout responsivo com CSS e interações com JavaScript. Eu queria um visual com personalidade, com transição de seções em tela cheia e um carrossel de certificados, sem usar framework nem template pronto. Ao mesmo tempo, o site precisava ser leve no celular, acessível para quem navega pelo teclado ou leitor de tela, e fácil de atualizar quando surgir um projeto ou certificado novo.",
+      "desafio": "Quase tudo aqui era novo para mim: layout responsivo com CSS e interações com JavaScript. Eu queria um visual com personalidade e um carrossel de certificados, sem usar framework nem template pronto. Ao mesmo tempo, o site precisava ser leve no celular, acessível para quem navega pelo teclado ou leitor de tela, e fácil de atualizar quando surgir um projeto ou certificado novo.",
       "solucao": "Dividi o trabalho em 10 etapas, do conteúdo à publicação, e fiz uma de cada vez. Publiquei o site na Vercel logo no esqueleto, então cada push no GitHub já vai para o ar. Projetos e certificados ficam em arquivos JSON e o JavaScript monta os cards e as páginas a partir deles: para adicionar algo novo, eu só edito os dados.",
       "tituloFuncionalidades": "O que o site faz",
       "funcionalidades": [
@@ -296,17 +254,13 @@
           "nome": "Páginas de projeto a partir de JSON",
           "imagem": "assets/img/projetos/portfolio/pagina-detalhes.webp",
           "alt": "Página de detalhes do Lotools com os prints em zigue-zague",
-          "descricao": "Cada projeto tem uma página de detalhes com números, linha do tempo, funcionalidades com prints e tecnologias. Tudo é montado por JavaScript a partir de um único arquivo JSON, inclusive esta página que você está lendo."
+          "descricao": "Cada projeto tem uma página de detalhes com linha do tempo, funcionalidades com prints e tecnologias. Tudo é montado por JavaScript a partir de um único arquivo JSON, inclusive esta página que você está lendo."
         },
         {
           "nome": "Formulário de contato",
           "imagem": "assets/img/projetos/portfolio/contato.webp",
           "alt": "Seção de contato com e-mail, LinkedIn, currículo e o formulário de mensagem rápida",
           "descricao": "A pessoa escolhe o assunto (estágio, freelancer, projeto ou outro) e deixa nome, e-mail e mensagem. Um backend em FastAPI, hospedado no Render, valida os dados e me envia um e-mail de verdade pelo Resend. Um campo invisível (honeypot) e um limite de envios por IP barram robôs de spam."
-        },
-        {
-          "nome": "Seções em tela cheia",
-          "descricao": "No computador, cada seção ocupa a tela inteira: a atual sobe e a próxima entra com fade. No celular, ou para quem pediu menos movimento, o site usa a rolagem normal."
         },
         {
           "nome": "Acessibilidade",
@@ -327,7 +281,7 @@
         {
           "nome": "JavaScript",
           "icone": "javascript",
-          "uso": "Transição entre seções, carrossel, montagem dos cards a partir do JSON e envio do formulário com fetch."
+          "uso": "Menu, carrossel, montagem dos cards a partir do JSON e envio do formulário com fetch."
         },
         {
           "nome": "Python e FastAPI",
@@ -374,20 +328,6 @@
     "links": [],
     "destaque": false,
     "detalhes": {
-      "numeros": [
-        {
-          "valor": "4",
-          "rotulo": "páginas de análise: visão geral, funil e agenda, corretores, pendências e repasse"
-        },
-        {
-          "valor": "2",
-          "rotulo": "filtros que valem para o relatório: corretor e empreendimento"
-        },
-        {
-          "valor": "6",
-          "rotulo": "empreendimentos acompanhados"
-        }
-      ],
       "contexto": "A supervisora comercial precisava acompanhar os resultados de cada corretor: quantos leads chegaram, quantas visitas foram feitas, quantos clientes subiram para cadastro, quantas vendas fecharam e em que etapa está o repasse de cada cliente.",
       "desafio": "Juntar o funil comercial inteiro num lugar só, com filtros por corretor e por empreendimento, e mostrar tudo de um jeito que desse para entender rápido, sem precisar abrir planilha.",
       "solucao": "Organizei os dados em uma base no Excel e montei o relatório no Power BI em quatro páginas, cada uma respondendo a uma pergunta da supervisora. Os prints desta página usam dados fictícios: os corretores aparecem como \"Fulano\" e os números não são da empresa.",
